@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Simple E-Commerce</title>
+
+<style>
+  body { font-family: Arial; margin: 20px; }
+  .section { border: 1px solid #aaa; padding: 15px; margin-bottom: 20px; }
+  .product { border: 1px solid #ccc; padding: 10px; width: 200px; display: inline-block; margin: 10px; text-align: center; }
+  .product img { width: 180px; height: 150px; }
+  button { padding: 7px 14px; cursor: pointer; margin-top: 10px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+  table, th, td { border: 1px solid #ccc; padding: 8px; }
+  th { background: #f2f2f2; }
+</style>
+
+</head>
+<body>
+
+<h2>Simple E-Commerce With Bill</h2>
+
+<!-- -------------------- PRODUCTS SECTION -------------------- -->
+<div id="products" class="section">
+  <h3>Products</h3>
+  <div class="product">
+    <img src="shoes1.jpg">
+    <h4>Shoes</h4>
+    <p>Price: ₹799</p>
+    <button onclick="addToCart('Shoes',799)">Add to Cart</button>
+  </div>
+  <div class="product">
+    <img src="watch.webp">
+    <h4>Watch</h4>
+    <p>Price: ₹1299</p>
+    <button onclick="addToCart('Watch',1299)">Add to Cart</button>
+  </div>
+  <div class="product">
+    <img src="bag.webp">
+    <h4>Bag</h4>
+    <p>Price: ₹499</p>
+    <button onclick="addToCart('Bag',499)">Add to Cart</button>
+  </div>
+  <button onclick="showCart()">Go to Cart</button>
+</div>
+
+
+
+
+<!-- -------------------- CART SECTION -------------------- -->
+<div id="cartSection" class="section"  style="display:none;">
+  <h3>Your Cart</h3>
+  
+  <div id="cartItems"></div>
+
+  <h3>Total: ₹<span id="totalAmount">0</span></h3>
+
+  <button onclick="showCheckout()">Checkout</button>
+  <button onclick="goBackToProducts()">Back to Products</button>
+</div>
+
+
+
+
+<!-- -------------------- CHECKOUT SECTION -------------------- -->
+<div id="checkoutSection" class="section" style="display:none;">
+  <h3>Checkout & Bill</h3>
+
+  <h4>Your Bill</h4>
+
+  <table id="billTable">
+    <tr>
+      <th>Item</th>
+      <th>Price (₹)</th>
+    </tr>
+  </table>
+
+  <h3>Grand Total: ₹<span id="grandTotal">0</span></h3>
+
+  <h4>Your Details</h4>
+  <p><b>Name:</b> <input type="text"></p>
+  <p><b>Address:</b> <input type="text"></p>
+  <p><b>Phone:</b> <input type="text"></p>
+
+  <button onclick="placeOrder()">Place Order</button>
+
+  <p id="successMsg" style="color:green; display:none; font-weight:bold;">
+    ✔ Order placed successfully!
+  </p>
+
+  <button onclick="goBackToCart()">Back to Cart</button>
+</div>
+
+
+
+
+<script>
+let cart = [];
+
+function addToCart(name, price){
+  cart.push({name, price});
+  alert(name + " added to cart!");
+}
+
+function showCart(){
+  document.getElementById("products").style.display = "none";
+  document.getElementById("checkoutSection").style.display = "none";
+  document.getElementById("cartSection").style.display = "block";
+
+  let cartDiv = document.getElementById("cartItems");
+  cartDiv.innerHTML = "";
+
+  let total = 0;
+
+  cart.forEach((item, index)=>{
+    total += item.price;
+    cartDiv.innerHTML += `
+      <p>${item.name} - ₹${item.price}
+      <button onclick="removeItem(${index})">Remove</button></p>
+    `;
+  });
+
+  document.getElementById("totalAmount").innerText = total;
+}
+
+function removeItem(i){
+  cart.splice(i,1);
+  showCart();
+}
+
+function showCheckout(){
+  document.getElementById("cartSection").style.display = "none";
+  document.getElementById("checkoutSection").style.display = "block";
+
+  // Build Bill Table
+  let table = document.getElementById("billTable");
+  table.innerHTML = `
+    <tr>
+      <th>Item</th>
+      <th>Price (₹)</th>
+    </tr>`;
+
+  let total = 0;
+
+  cart.forEach(item => {
+    table.innerHTML += `
+      <tr>
+        <td>${item.name}</td>
+        <td>${item.price}</td>
+      </tr>`;
+    total += item.price;
+  });
+
+  document.getElementById("grandTotal").innerText = total;
+}
+
+function goBackToProducts(){
+  document.getElementById("products").style.display = "block";
+  document.getElementById("cartSection").style.display = "none";
+}
+
+function goBackToCart(){
+  document.getElementById("checkoutSection").style.display = "none";
+  document.getElementById("cartSection").style.display = "block";
+}
+
+function placeOrder(){
+  document.getElementById("successMsg").style.display = "block";
+}
+</script>
+
+</body>
+</html>
